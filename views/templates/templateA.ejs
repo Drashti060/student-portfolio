@@ -3,198 +3,288 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><%= portfolio.profile.fullName || 'Portfolio' %> | Professional Profile</title>
+    <title><%= portfolio.profile.fullName || 'Portfolio' %> | Student Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Font Awesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        .avoid-break {
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
         @media print {
-            .no-print { display: none !important; }
-            body { background: #070B19 !important; color: #f8fafc !important; -webkit-print-color-adjust: exact; }
+            @page {
+                size: A4;
+                margin: 10mm;
+            }
+            .no-print {
+                display: none !important;
+            }
+            body {
+                background: #ffffff !important;
+                color: #0f172a !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .sheet-container {
+                box-shadow: none !important;
+                border: none !important;
+                max-width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
         }
     </style>
 </head>
-<body class="bg-[#070B19] text-slate-100 min-h-screen font-sans selection:bg-indigo-500 selection:text-white antialiased pb-12">
+<body class="antialiased pb-14">
 
     <!-- Top Action Bar (Hidden in PDF) -->
-    <header class="no-print max-w-5xl mx-auto px-6 pt-8 flex justify-between items-center">
-        <a href="/dashboard" class="text-sm font-semibold text-indigo-400 hover:text-indigo-300 transition flex items-center gap-2">
-            ← Back to Dashboard
+    <header class="no-print max-w-4xl mx-auto px-4 sm:px-6 pt-6 pb-4 flex flex-wrap justify-between items-center gap-3">
+        <a href="/dashboard" class="text-sm font-semibold text-slate-700 hover:text-slate-950 transition flex items-center gap-2 bg-white px-4 py-2 rounded-lg border border-slate-200 shadow-sm">
+            <i class="fas fa-arrow-left text-xs"></i> Back to Dashboard
         </a>
-        <button onclick="window.print()" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium rounded-xl shadow-lg shadow-indigo-500/20 transition">
-            Export PDF 🖨️
-        </button>
+        <div class="flex items-center gap-3">
+            <button onclick="window.print()" class="px-4 py-2 bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-sm font-semibold rounded-lg shadow-sm transition flex items-center gap-2">
+                <i class="fas fa-print text-xs"></i> Print / Save PDF
+            </button>
+            <a href="/portfolio/download" class="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold rounded-lg shadow-sm transition flex items-center gap-2">
+                <i class="fas fa-file-pdf text-xs"></i> Download PDF
+            </a>
+        </div>
     </header>
 
-    <main class="max-w-5xl mx-auto px-6 py-10 space-y-10">
+    <!-- Main White Document Sheet -->
+    <main class="sheet-container max-w-4xl mx-auto bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
 
-        <!-- Hero Card -->
-        <section class="relative overflow-hidden bg-gradient-to-r from-slate-900/80 to-indigo-950/50 backdrop-blur-xl border border-white/10 rounded-3xl p-8 sm:p-12 shadow-2xl">
-            <div class="absolute -right-20 -top-20 w-80 h-80 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
-            
-            <div class="flex flex-col md:flex-row items-center gap-8 relative z-10">
-                <% if (portfolio.profile.profilePicture) { %>
-                    <img src="<%= portfolio.profile.profilePicture %>" alt="<%= portfolio.profile.fullName %>" 
-                        class="w-36 h-36 md:w-44 md:h-44 rounded-2xl object-cover border-2 border-indigo-500/40 shadow-2xl flex-shrink-0">
-                <% } else { %>
-                    <div class="w-36 h-36 md:w-44 md:h-44 rounded-2xl bg-gradient-to-tr from-indigo-600 to-blue-600 flex items-center justify-center text-5xl font-extrabold text-white shadow-2xl flex-shrink-0">
-                        <%= portfolio.profile.fullName ? portfolio.profile.fullName.charAt(0) : 'S' %>
-                    </div>
-                <% } %>
+        <!-- Top Cover Banner -->
+        <div class="h-32 sm:h-40 w-full bg-gradient-to-r from-slate-100 via-zinc-100 to-stone-200 border-b border-slate-200 relative">
+            <div class="absolute top-4 right-5 px-3 py-1 rounded-md bg-white/90 border border-slate-200 text-[11px] font-semibold uppercase tracking-wider text-slate-600">
+                Student Portfolio
+            </div>
+        </div>
 
-                <div class="space-y-3 text-center md:text-left">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-semibold tracking-wider uppercase">
-                        Student Portfolio
-                    </div>
-                    <h1 class="text-3xl md:text-5xl font-black tracking-tight text-white">
+        <!-- Document Body -->
+        <div class="px-6 sm:px-12 pb-12">
+
+            <!-- Overlapping Profile Photo + Identity Header -->
+            <section class="relative -mt-14 sm:-mt-16 mb-8 avoid-break">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                    <% if (portfolio.profile.profilePicture) { %>
+                        <img src="<%= portfolio.profile.profilePicture %>" alt="<%= portfolio.profile.fullName %>"
+                            class="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl object-cover object-top border-4 border-white shadow-md bg-white">
+                    <% } else { %>
+                        <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl bg-slate-900 border-4 border-white shadow-md flex items-center justify-center text-4xl font-bold text-white">
+                            <%= portfolio.profile.fullName ? portfolio.profile.fullName.charAt(0).toUpperCase() : 'S' %>
+                        </div>
+                    <% } %>
+                </div>
+
+                <div class="mt-4 space-y-1.5">
+                    <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
                         <%= portfolio.profile.fullName %>
                     </h1>
                     <% if (portfolio.profile.major || portfolio.profile.university) { %>
-                        <p class="text-sm md:text-base font-medium text-indigo-200/80">
-                            <%= portfolio.profile.major %> <% if (portfolio.profile.major && portfolio.profile.university) { %>•<% } %> <%= portfolio.profile.university %>
-                        </p>
-                    <% } %>
-                    <% if (portfolio.profile.bio) { %>
-                        <p class="text-gray-300 text-sm md:text-base leading-relaxed max-w-2xl pt-2">
-                            <%= portfolio.profile.bio %>
+                        <p class="text-sm sm:text-base font-medium text-slate-600 flex flex-wrap items-center gap-2">
+                            <% if (portfolio.profile.major) { %>
+                                <span><%= portfolio.profile.major %></span>
+                            <% } %>
+                            <% if (portfolio.profile.major && portfolio.profile.university) { %>
+                                <span class="text-slate-300">|</span>
+                            <% } %>
+                            <% if (portfolio.profile.university) { %>
+                                <span><%= portfolio.profile.university %></span>
+                            <% } %>
                         </p>
                     <% } %>
                 </div>
-            </div>
-        </section>
 
-        <!-- Main Content Grid -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-
-            <!-- Left Column (Skills & Academics) -->
-            <div class="space-y-8">
-                
-                <!-- Skills Module -->
-                <% if (portfolio.skills && portfolio.skills.length > 0) { %>
-                    <section class="bg-slate-900/50 backdrop-blur-xl border border-white/10 rounded-2xl p-6 shadow-xl space-y-4">
-                        <h2 class="text-lg font-bold text-indigo-300 flex items-center gap-2">🛠️ Technical Skills</h2>
-                        <div class="flex flex-wrap gap-2">
-                            <% portfolio.skills.forEach(skill => { %>
-                                <span class="px-3.5 py-1.5 bg-white/5 border border-white/10 rounded-xl text-xs font-medium text-gray-200">
-                                    <%= skill %>
-                                </span>
-                            <% }) %>
-                        </div>
-                    </section>
+                <!-- Notion-Style Callout Block for About Me / Bio -->
+                <% if (portfolio.profile.bio) { %>
+                    <div class="mt-5 border-l-4 border-slate-900 bg-slate-50 px-5 py-4 rounded-r-xl">
+                        <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">About Me</p>
+                        <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+                            <%= portfolio.profile.bio %>
+                        </p>
+                    </div>
                 <% } %>
+            </section>
 
-                <!-- Academics Module -->
-                <% if (portfolio.academics && portfolio.academics.length > 0) { %>
-                    <section class="bg-slate-900/50 backdrop-blur-xl border border-white/10 rounded-2xl p-6 shadow-xl space-y-4">
-                        <h2 class="text-lg font-bold text-indigo-300 flex items-center gap-2">🎓 Academics</h2>
-                        <div class="space-y-3">
-                            <% portfolio.academics.forEach(acad => { %>
-                                <div class="bg-white/5 border border-white/10 rounded-xl p-3 flex justify-between items-center">
-                                    <span class="text-sm font-medium text-gray-200"><%= acad.subject %></span>
-                                    <span class="px-2.5 py-1 bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 rounded-lg text-xs font-bold">
-                                        <%= acad.grade %>
-                                    </span>
-                                </div>
-                            <% }) %>
-                        </div>
-                    </section>
-                <% } %>
+            <hr class="border-slate-200 my-7">
 
-                <!-- Contact & Socials Module -->
-                <% if (portfolio.socialLinks && (portfolio.socialLinks.linkedin || portfolio.socialLinks.github || portfolio.socialLinks.twitter || portfolio.socialLinks.website)) { %>
-                    <section class="bg-slate-900/50 backdrop-blur-xl border border-white/10 rounded-2xl p-6 shadow-xl space-y-4">
-                        <h2 class="text-lg font-bold text-indigo-300 flex items-center gap-2">🌐 Connect</h2>
-                        <div class="flex flex-col gap-2.5">
-                            <% if (portfolio.socialLinks.linkedin) { %>
-                                <a href="<%= portfolio.socialLinks.linkedin %>" target="_blank" class="px-4 py-2.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl text-xs font-semibold text-gray-200 transition flex items-center justify-between">
-                                    <span>LinkedIn Profile</span> ↗
-                                </a>
-                            <% } %>
-                            <% if (portfolio.socialLinks.github) { %>
-                                <a href="<%= portfolio.socialLinks.github %>" target="_blank" class="px-4 py-2.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl text-xs font-semibold text-gray-200 transition flex items-center justify-between">
-                                    <span>GitHub Repository</span> ↗
-                                </a>
-                            <% } %>
-                            <% if (portfolio.socialLinks.twitter) { %>
-                                <a href="<%= portfolio.socialLinks.twitter %>" target="_blank" class="px-4 py-2.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl text-xs font-semibold text-gray-200 transition flex items-center justify-between">
-                                    <span>Twitter / X</span> ↗
-                                </a>
-                            <% } %>
-                            <% if (portfolio.socialLinks.website) { %>
-                                <a href="<%= portfolio.socialLinks.website %>" target="_blank" class="px-4 py-2.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl text-xs font-semibold text-gray-200 transition flex items-center justify-between">
-                                    <span>Personal Website</span> ↗
-                                </a>
-                            <% } %>
-                        </div>
-                    </section>
-                <% } %>
+            <!-- Technical Skills Section -->
+            <% if (portfolio.skills && portfolio.skills.length > 0) { %>
+                <section class="mb-7 avoid-break">
+                    <h2 class="text-lg font-bold text-slate-900 mb-3 flex items-center gap-2">
+                        <i class="fas fa-code text-slate-500 text-sm"></i> Technical Skills
+                    </h2>
+                    <div class="flex flex-wrap gap-2">
+                        <% portfolio.skills.forEach(skill => { %>
+                            <span class="px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-xs sm:text-sm font-medium text-slate-800">
+                                <%= skill %>
+                            </span>
+                        <% }) %>
+                    </div>
+                </section>
+                <hr class="border-slate-200 my-7">
+            <% } %>
 
-            </div>
-
-            <!-- Right Column (Projects & Achievements) -->
-            <div class="lg:col-span-2 space-y-8">
-
-                <!-- Projects Module -->
-                <% if (portfolio.projects && portfolio.projects.length > 0) { %>
-                    <section class="space-y-4">
-                        <h2 class="text-xl font-bold tracking-tight text-indigo-300 flex items-center gap-2">💼 Featured Projects</h2>
-                        <div class="space-y-6">
-                            <% portfolio.projects.forEach(proj => { %>
-                                <div class="bg-slate-900/50 backdrop-blur-xl border border-white/10 rounded-2xl p-6 shadow-xl space-y-3 transition hover:border-indigo-500/40">
-                                    <h3 class="text-lg font-bold text-white"><%= proj.title %></h3>
-                                    <p class="text-sm text-gray-300 leading-relaxed"><%= proj.description %></p>
-                                    <% if (proj.image) { %>
-                                        <div class="mt-3 overflow-hidden rounded-xl border border-white/10 h-48 bg-slate-800">
-                                            <img src="<%= proj.image %>" alt="<%= proj.title %>" class="w-full h-full object-cover">
-                                        </div>
-                                    <% } %>
-                                    <% if (proj.technologies) { %>
-                                        <div class="pt-2 flex flex-wrap gap-2">
-                                            <% proj.technologies.split(',').forEach(tech => { %>
-                                                <span class="px-2.5 py-1 bg-indigo-950/60 border border-indigo-500/20 text-indigo-300 rounded-lg text-xs font-semibold">
-                                                    <%= tech.trim() %>
+            <!-- Featured Projects Section (Full Uncropped Screenshot Frame) -->
+            <% if (portfolio.projects && portfolio.projects.length > 0) { %>
+                <section class="mb-7">
+                    <h2 class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+                        <i class="fas fa-folder-open text-slate-500 text-sm"></i> Projects
+                    </h2>
+                    <div class="space-y-5">
+                        <% portfolio.projects.forEach(proj => { %>
+                            <div class="avoid-break bg-white border border-slate-200 rounded-xl p-5 space-y-3">
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                    <h3 class="text-base sm:text-lg font-bold text-slate-900"><%= proj.title %></h3>
+                                    <%
+                                        let projTechs = [];
+                                        if (Array.isArray(proj.technologies)) {
+                                            projTechs = proj.technologies;
+                                        } else if (typeof proj.technologies === 'string' && proj.technologies.trim().length > 0) {
+                                            projTechs = proj.technologies.split(',').map(t => t.trim());
+                                        }
+                                    %>
+                                    <% if (projTechs.length > 0) { %>
+                                        <div class="flex flex-wrap gap-1.5">
+                                            <% projTechs.forEach(tech => { %>
+                                                <span class="px-2.5 py-0.5 bg-slate-100 border border-slate-200 text-slate-700 rounded text-xs font-medium">
+                                                    <%= tech %>
                                                 </span>
                                             <% }) %>
                                         </div>
                                     <% } %>
                                 </div>
-                            <% }) %>
-                        </div>
-                    </section>
-                <% } %>
 
-                <!-- Achievements Module -->
-                <% if (portfolio.achievements && portfolio.achievements.length > 0) { %>
-                    <section class="space-y-4">
-                        <h2 class="text-xl font-bold tracking-tight text-indigo-300 flex items-center gap-2">🏆 Achievements & Certifications</h2>
-                        <div class="space-y-4">
-                            <% portfolio.achievements.forEach(ach => { %>
-                                <div class="bg-slate-900/50 backdrop-blur-xl border border-white/10 rounded-2xl p-6 shadow-xl space-y-2">
-                                    <h3 class="text-base font-bold text-white"><%= ach.title %></h3>
-                                    <p class="text-sm text-gray-300 leading-relaxed"><%= ach.description %></p>
-                                    <% if (ach.image) { %>
-                                        <div class="mt-3 overflow-hidden rounded-xl border border-white/10 h-32 bg-slate-800">
-                                            <img src="<%= ach.image %>" alt="Certificate" class="w-full h-full object-cover">
+                                <% if (proj.description) { %>
+                                    <p class="text-sm text-slate-600 leading-relaxed"><%= proj.description %></p>
+                                <% } %>
+
+                                <% if (proj.image) { %>
+                                    <div class="pt-1">
+                                        <div class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 flex items-center justify-center">
+                                            <img src="<%= proj.image %>" alt="<%= proj.title %>"
+                                                class="max-h-72 w-auto max-w-full h-auto object-contain rounded shadow-xs">
                                         </div>
-                                    <% } %>
-                                </div>
-                            <% }) %>
-                        </div>
-                    </section>
-                <% } %>
+                                    </div>
+                                <% } %>
+                            </div>
+                        <% }) %>
+                    </div>
+                </section>
+                <hr class="border-slate-200 my-7">
+            <% } %>
 
-            </div>
+            <!-- Academics / Education Section -->
+            <% if (portfolio.academics && portfolio.academics.length > 0) { %>
+                <section class="mb-7 avoid-break">
+                    <h2 class="text-lg font-bold text-slate-900 mb-3 flex items-center gap-2">
+                        <i class="fas fa-graduation-cap text-slate-500 text-sm"></i> Education & Academics
+                    </h2>
+                    <div class="overflow-hidden border border-slate-200 rounded-xl">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-600">
+                                    <th class="py-3 px-4">Course / Subject / Degree</th>
+                                    <th class="py-3 px-4 text-right">Grade / CGPA</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 text-sm">
+                                <% portfolio.academics.forEach(acad => { %>
+                                    <tr>
+                                        <td class="py-3 px-4 font-medium text-slate-800"><%= acad.subject %></td>
+                                        <td class="py-3 px-4 text-right font-semibold text-slate-900"><%= acad.grade %></td>
+                                    </tr>
+                                <% }) %>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+                <hr class="border-slate-200 my-7">
+            <% } %>
+
+            <!-- Achievements & Certifications Section (Full Uncropped Certificate Frame) -->
+            <% if (portfolio.achievements && portfolio.achievements.length > 0) { %>
+                <section class="mb-7">
+                    <h2 class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+                        <i class="fas fa-certificate text-slate-500 text-sm"></i> Achievements & Certifications
+                    </h2>
+                    <div class="space-y-5">
+                        <% portfolio.achievements.forEach(ach => { %>
+                            <div class="avoid-break bg-white border border-slate-200 rounded-xl p-5 space-y-3">
+                                <div class="flex items-start gap-2.5">
+                                    <i class="fas fa-award text-slate-700 mt-1"></i>
+                                    <div>
+                                        <h3 class="text-base font-bold text-slate-900"><%= ach.title %></h3>
+                                        <% if (ach.description) { %>
+                                            <p class="text-sm text-slate-600 mt-0.5 leading-relaxed"><%= ach.description %></p>
+                                        <% } %>
+                                    </div>
+                                </div>
+
+                                <% if (ach.image) { %>
+                                    <div class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 flex items-center justify-center">
+                                        <img src="<%= ach.image %>" alt="<%= ach.title %>"
+                                            class="max-h-80 w-auto max-w-full h-auto object-contain rounded shadow-xs">
+                                    </div>
+                                <% } %>
+                            </div>
+                        <% }) %>
+                    </div>
+                </section>
+                <hr class="border-slate-200 my-7">
+            <% } %>
+
+            <!-- Contact & Social Links Section -->
+            <% if (portfolio.socialLinks && (portfolio.socialLinks.linkedin || portfolio.socialLinks.github || portfolio.socialLinks.twitter || portfolio.socialLinks.website)) { %>
+                <section class="avoid-break">
+                    <h2 class="text-lg font-bold text-slate-900 mb-3 flex items-center gap-2">
+                        <i class="fas fa-link text-slate-500 text-sm"></i> Contact & Social Links
+                    </h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                        <% if (portfolio.socialLinks.linkedin) { %>
+                            <a href="<%= portfolio.socialLinks.linkedin %>" target="_blank" class="p-3 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-xl flex items-center justify-between transition">
+                                <span class="font-semibold text-slate-800"><i class="fab fa-linkedin mr-2 text-slate-600"></i>LinkedIn</span>
+                                <span class="text-xs text-slate-500 truncate max-w-[180px]"><%= portfolio.socialLinks.linkedin %></span>
+                            </a>
+                        <% } %>
+                        <% if (portfolio.socialLinks.github) { %>
+                            <a href="<%= portfolio.socialLinks.github %>" target="_blank" class="p-3 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-xl flex items-center justify-between transition">
+                                <span class="font-semibold text-slate-800"><i class="fab fa-github mr-2 text-slate-600"></i>GitHub</span>
+                                <span class="text-xs text-slate-500 truncate max-w-[180px]"><%= portfolio.socialLinks.github %></span>
+                            </a>
+                        <% } %>
+                        <% if (portfolio.socialLinks.twitter) { %>
+                            <a href="<%= portfolio.socialLinks.twitter %>" target="_blank" class="p-3 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-xl flex items-center justify-between transition">
+                                <span class="font-semibold text-slate-800"><i class="fab fa-twitter mr-2 text-slate-600"></i>Twitter / X</span>
+                                <span class="text-xs text-slate-500 truncate max-w-[180px]"><%= portfolio.socialLinks.twitter %></span>
+                            </a>
+                        <% } %>
+                        <% if (portfolio.socialLinks.website) { %>
+                            <a href="<%= portfolio.socialLinks.website %>" target="_blank" class="p-3 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-xl flex items-center justify-between transition">
+                                <span class="font-semibold text-slate-800"><i class="fas fa-globe mr-2 text-slate-600"></i>Portfolio / Website</span>
+                                <span class="text-xs text-slate-500 truncate max-w-[180px]"><%= portfolio.socialLinks.website %></span>
+                            </a>
+                        <% } %>
+                    </div>
+                </section>
+            <% } %>
 
         </div>
 
-        <!-- ========================================== -->
-        <!-- DOWNLOAD PDF BUTTON (Bottom & Hidden in PDF) -->
-        <!-- ========================================== -->
-        <div class="no-print pt-8 flex justify-center">
-            <a href="/portfolio/download" 
-               class="group relative inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-indigo-500 text-white font-bold rounded-2xl shadow-xl shadow-indigo-600/35 transition-all duration-300 transform hover:-translate-y-0.5">
-                <i class="fas fa-file-pdf text-xl transition-transform group-hover:scale-110"></i>
-                Download Professional PDF Portfolio
+        <!-- Bottom Download Action (Hidden in PDF) -->
+        <div class="no-print bg-slate-50 border-t border-slate-200 px-6 py-6 flex justify-center">
+            <a href="/portfolio/download"
+               class="inline-flex items-center gap-2.5 px-7 py-3.5 bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold rounded-xl shadow-md transition">
+                <i class="fas fa-file-pdf"></i>
+                Download Clean White PDF Portfolio
             </a>
         </div>
 
