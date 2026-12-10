@@ -117,6 +117,8 @@ The main objective of this project is to simplify portfolio creation for student
 
 GitHub: Drashti060
 ---
+live demo:-
+https://student-portfolio-m2mo.onrender.com/dashboard
 
 *Student Portfolio Builder — Showcase your skills, projects, and achievements in one place.*
 
