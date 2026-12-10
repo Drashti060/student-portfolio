@@ -7,12 +7,15 @@ const isAuthenticated = require("../middleware/auth");
 router.get("/templates", isAuthenticated, portfolioController.getTemplatesPage);
 router.post("/templates", isAuthenticated, portfolioController.saveSelectedTemplate);
 
+// Save Template B showcase directly to Dashboard
+router.post("/portfolio/save-template", isAuthenticated, portfolioController.saveSelectedTemplate);
+
 // Direct template preview routes for logged-in users (supports both paths)
 router.get("/portfolio/templateA", isAuthenticated, portfolioController.renderTemplateA);
-router.get("/portfolio/preview/templateA", isAuthenticated, portfolioController.renderTemplateA); // <-- Added for safety
+router.get("/portfolio/preview/templateA", isAuthenticated, portfolioController.renderTemplateA);
 
 router.get("/portfolio/templateB", isAuthenticated, portfolioController.renderTemplateB);
-router.get("/portfolio/preview/templateB", isAuthenticated, portfolioController.renderTemplateB); // <-- Added for safety
+router.get("/portfolio/preview/templateB", isAuthenticated, portfolioController.renderTemplateB);
 
 // PDF Download Route
 router.get("/portfolio/download", isAuthenticated, portfolioController.downloadPortfolioPDF);
